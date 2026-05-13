@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Pastelería Mayoyita</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family: Georgia, serif;
+    background:#f5f5f5;
+}
+
+/*---------------- NAVBAR ----------------*/
+
+.navbar{
+    position:absolute;
+    top:0;
+    width:100%;
+    z-index:100;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    padding:25px 50px;
+}
+
+.logoTexto{
+    color:white;
+    font-size:40px;
+    font-weight:bold;
+    text-shadow:2px 2px 10px black;
+}
+
+.menu{
+    display:flex;
+    gap:40px;
+    list-style:none;
+}
+
+.menu a{
+    color:white;
+    text-decoration:none;
+    font-size:22px;
+    font-weight:bold;
+    text-shadow:2px 2px 10px black;
+    transition:0.3s;
+}
+
+.menu a:hover{
+    color:#ffd4ec;
+}
+
+/*---------------- HERO GRID ----------------*/
+
+.hero{
+    position:relative;
+}
+
+.gridGaleria{
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+}
+
+.gridGaleria img{
+    width:100%;
+    height:430px;
+    object-fit:cover;
+}
+
+/*---------------- LOGO CENTRO ----------------*/
+
+.logoCentro{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+
+    width:280px;
+    height:280px;
+
+    background:white;
+
+    border-radius:50%;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+
+    box-shadow:0px 10px 30px rgba(0,0,0,0.3);
+}
+
+.logoCentro h1{
+    font-size:55px;
+    color:black;
+    font-style:italic;
+}
+
+.logoCentro p{
+    letter-spacing:5px;
+    color:#444;
+}
+
+/*---------------- CATEGORIAS ----------------*/
+
+.titulo{
+    text-align:center;
+    margin-top:70px;
+    margin-bottom:40px;
+
+    font-size:45px;
+    color:#333;
+}
+
+.lowmenu{
+    width:92%;
+    margin:auto;
+
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:40px;
+}
+
+.item2{
+    background:white;
+    border-radius:30px;
+
+    overflow:hidden;
+
+    box-shadow:0px 5px 20px rgba(0,0,0,0.15);
+
+    transition:0.3s;
+
+    cursor:pointer;
+}
+
+.item2:hover{
+    transform:translateY(-10px);
+}
+
+.item2 img{
+    width:100%;
+    height:300px;
+    object-fit:cover;
+}
+
+.item2 h2{
+    text-align:center;
+    padding:25px;
+    font-size:35px;
+    color:#222;
+}
+
+/*---------------- PRODUCTOS ----------------*/
+
+#titulo{
+    text-align:center;
+    margin-top:80px;
+    margin-bottom:40px;
+    font-size:45px;
+    color:#333;
+}
+
+#display{
+    width:92%;
+    margin:auto;
+
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+
+    gap:40px;
+}
+
+.producto{
+    background:white;
+    border-radius:25px;
+
+    overflow:hidden;
+
+    box-shadow:0px 5px 20px rgba(0,0,0,0.15);
+
+    transition:0.3s;
+}
+
+.producto:hover{
+    transform:scale(1.03);
+}
+
+.producto img{
+    width:100%;
+    height:320px;
+    object-fit:cover;
+}
+
+.info{
+    padding:25px;
+}
+
+.info h2{
+    margin-bottom:15px;
+    color:#222;
+    font-size:30px;
+}
+
+.info p{
+    color:#666;
+    margin-bottom:25px;
+    font-size:18px;
+}
+
+.info button{
+    width:100%;
+    padding:15px;
+
+    border:none;
+
+    background:#f59bd2;
+    color:white;
+
+    border-radius:15px;
+
+    font-size:18px;
+    cursor:pointer;
+
+    transition:0.3s;
+}
+
+.info button:hover{
+    background:#d86bb0;
+}
+
+/*---------------- FORMULARIO ----------------*/
+
+.contacto{
+    width:90%;
+    max-width:900px;
+
+    margin:100px auto;
+
+    background:white;
+
+    padding:50px;
+
+    border-radius:30px;
+
+    box-shadow:0px 5px 20px rgba(0,0,0,0.15);
+}
+
+.contacto h2{
+    text-align:center;
+    margin-bottom:40px;
+    font-size:40px;
+    color:#333;
+}
+
+.formulario{
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+}
+
+.formulario input,
+.formulario textarea,
+.formulario select{
+
+    padding:18px;
+
+    border-radius:15px;
+
+    border:1px solid #ccc;
+
+    font-size:16px;
+}
+
+.formulario textarea{
+    height:150px;
+    resize:none;
+}
+
+.formulario button{
+    padding:18px;
+
+    border:none;
+
+    background:#f59bd2;
+
+    color:white;
+
+    border-radius:15px;
+
+    font-size:18px;
+
+    cursor:pointer;
+
+    transition:0.3s;
+}
+
+.formulario button:hover{
+    background:#d86bb0;
+}
+
+/*---------------- RESPONSIVE ----------------*/
+
+@media(max-width:900px){
+
+    .gridGaleria{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .logoCentro{
+        width:200px;
+        height:200px;
+    }
+
+    .logoCentro h1{
+        font-size:35px;
+    }
+
+    .navbar{
+        padding:20px;
+    }
+
+    .menu{
+        gap:20px;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav class="navbar">
+
+    <div class="logoTexto">
+        Mayoyita
+    </div>
+
+    <ul class="menu">
+        <li><a href="#">inicio</a></li>
+        <li><a href="#productos">menú</a></li>
+        <li><a href="#contacto">contacto</a></li>
+    </ul>
+
+</nav>
+
+<!-- HERO -->
+
+<section class="hero">
+
+    <div class="gridGaleria">
+
+        <img src="imagenes/IMG-20260326-WA0068.jpg">
+        <img src="imagenes/IMG-20260326-WA0054.jpg">
+        <img src="imagenes/IMG-20260326-WA0036.jpg">
+        <img src="imagenes/IMG-20260326-WA0068.jpg">
+        <img src="imagenes/IMG-20260326-WA0054.jpg">
+
+        <img src="imagenes/IMG-20260326-WA0036.jpg">
+        <img src="imagenes/IMG-20260326-WA0068.jpg">
+        <img src="imagenes/IMG-20260326-WA0054.jpg">
+        <img src="imagenes/IMG-20260326-WA0036.jpg">
+        <img src="imagenes/IMG-20260326-WA0068.jpg">
+
+    </div>
+
+    <div class="logoCentro">
+
+        <p>LOS POSTRES DE</p>
+
+        <h1>Mayoyita</h1>
+
+        <p>HECHOS CON AMOR</p>
+
+    </div>
+
+</section>
+
+<!-- CATEGORIAS -->
+
+<h1 class="titulo">Nuestros Productos</h1>
+
+<div class="lowmenu">
+
+    <div class="item2" onclick="mostrarProductos('pan')">
+
+        <img src="imagenes/IMG-20260326-WA0068.jpg">
+
+        <h2>Panes</h2>
+
+    </div>
+
+    <div class="item2" onclick="mostrarProductos('galletas')">
+
+        <img src="imagenes/IMG-20260326-WA0054.jpg">
+
+        <h2>Donas</h2>
+
+    </div>
+
+    <div class="item2" onclick="mostrarProductos('pasteles')">
+
+        <img src="imagenes/IMG-20260326-WA0036.jpg">
+
+        <h2>Pasteles</h2>
+
+    </div>
+
+</div>
+
+<!-- PRODUCTOS -->
+
+<h1 id="titulo"></h1>
+
+<div id="display"></div>
+
+<!-- FORMULARIO -->
+
+<div class="contacto" id="contacto">
+
+    <h2>Haz tu pedido</h2>
+
+    <form class="formulario">
+
+        <input type="text" placeholder="Tu nombre">
+
+        <input type="tel" placeholder="Teléfono">
+
+        <select>
+            <option>Pastel Personalizado</option>
+            <option>Pan</option>
+            <option>Donas</option>
+            <option>Pasteles</option>
+        </select>
+
+        <textarea placeholder="Describe tu pedido"></textarea>
+
+        <button type="submit">
+            Enviar Pedido
+        </button>
+
+    </form>
+
+</div>
+
+<script>
+
+const productos = {
+
+    pan:[
+
+        {
+            nombre:"Pan Tradicional",
+            descripcion:"Pan suave y delicioso.",
+            imagen:"imagenes/IMG-20260326-WA0068.jpg"
+        }
+
+    ],
+
+    galletas:[
+
+        {
+            nombre:"Donas",
+            descripcion:"Donas recién hechas.",
+            imagen:"imagenes/IMG-20260326-WA0054.jpg"
+        }
+
+    ],
+
+    pasteles:[
+
+        {
+            nombre:"Pastel Chocolate",
+            descripcion:"Ideal para cumpleaños.",
+            imagen:"imagenes/IMG-20260326-WA0036.jpg"
+        }
+
+    ]
+
+};
+
+function mostrarProductos(tipo){
+
+    const titulo = document.getElementById("titulo");
+
+    const display = document.getElementById("display");
+
+    titulo.innerText = tipo.toUpperCase();
+
+    display.innerHTML = "";
+
+    productos[tipo].forEach(producto => {
+
+        display.innerHTML += `
+
+        <div class="producto">
+
+            <img src="${producto.imagen}">
+
+            <div class="info">
+
+                <h2>${producto.nombre}</h2>
+
+                <p>${producto.descripcion}</p>
+
+                <button onclick="location.href='#contacto'">
+                    Contactar
+                </button>
+
+            </div>
+
+        </div>
+
+        `;
+
+    });
+
+}
+
+</script>
+
+</body>
+</html>
